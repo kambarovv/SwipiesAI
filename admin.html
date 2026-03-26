@@ -1,408 +1,660 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Swipies AI — Admin Panel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./admin.css" />
-</head>
-<body>
-
-<!-- ========== LOGIN SCREEN ========== -->
-<div id="loginScreen" class="login-screen">
-  <div class="login-bg">
-    <div class="login-orb orb1"></div>
-    <div class="login-orb orb2"></div>
-  </div>
-  <div class="login-card">
-    <div class="login-logo">Swipies<span class="highlight">AI</span></div>
-    <p class="login-subtitle">Admin Panel</p>
-    <div id="loginError" class="login-error hidden">Invalid credentials. Try again.</div>
-    <div class="form-group">
-      <label>Username</label>
-      <input type="text" id="loginUser" placeholder="admin" autocomplete="username" />
-    </div>
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
-    </div>
-    <button class="btn btn-primary w-full" onclick="doLogin()">Sign In</button>
-    <p class="login-hint">Demo: admin / admin123</p>
-  </div>
-</div>
-
-<!-- ========== MAIN APP ========== -->
-<div id="app" class="app hidden">
-
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <a href="#" class="logo">Swipies<span class="highlight">AI</span></a>
-      <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
-    </div>
-    <nav class="sidebar-nav">
-      <a href="#" class="nav-item active" data-page="dashboard" onclick="navigate(this)">
-        <span class="nav-icon">📊</span><span>Dashboard</span>
-      </a>
-      <a href="#" class="nav-item" data-page="videos" onclick="navigate(this)">
-        <span class="nav-icon">🎬</span><span>Video Manager</span>
-      </a>
-      <a href="#" class="nav-item" data-page="tutorials" onclick="navigate(this)">
-        <span class="nav-icon">📚</span><span>Tutorials</span>
-      </a>
-      <a href="#" class="nav-item" data-page="analytics" onclick="navigate(this)">
-        <span class="nav-icon">📈</span><span>Analytics</span>
-      </a>
-      <a href="#" class="nav-item" data-page="clicks" onclick="navigate(this)">
-        <span class="nav-icon">🖱️</span><span>Click Tracking</span>
-      </a>
-      <a href="#" class="nav-item" data-page="timings" onclick="navigate(this)">
-        <span class="nav-icon">⏱️</span><span>Time on Page</span>
-      </a>
-      <a href="#" class="nav-item" data-page="logs" onclick="navigate(this)">
-        <span class="nav-icon">📋</span><span>Action Logs</span>
-      </a>
-    </nav>
-    <div class="sidebar-footer">
-      <div class="admin-badge">
-        <span class="admin-avatar">A</span>
-        <div>
-          <div class="admin-name">Administrator</div>
-          <div class="admin-role">Super Admin</div>
-        </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swipies AI — Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <!-- ========== LOGIN SCREEN ========== -->
+    <div id="loginScreen" class="login-screen">
+      <div class="login-bg">
+        <div class="login-orb orb1"></div>
+        <div class="login-orb orb2"></div>
       </div>
-      <button class="btn-logout" onclick="doLogout()">Logout</button>
-    </div>
-  </aside>
-
-  <!-- Main Content -->
-  <div class="main-content">
-    <!-- Topbar -->
-    <header class="topbar">
-      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
-      <div class="topbar-title" id="pageTitle">Dashboard</div>
-      <div class="topbar-actions">
-        <div class="date-range-wrap">
-          <select id="globalRange" onchange="refreshAll()">
-            <option value="today">Today</option>
-            <option value="7" selected>Last 7 days</option>
-            <option value="30">Last 30 days</option>
-            <option value="all">All time</option>
-          </select>
+      <div class="login-card">
+        <div class="login-logo">Swipies<span class="highlight">AI</span></div>
+        <p class="login-subtitle">Admin Panel</p>
+        <div id="loginError" class="login-error hidden">
+          Invalid credentials. Try again.
         </div>
-        <button class="btn btn-sm btn-outline" onclick="exportCSV()">⬇ Export CSV</button>
+        <div class="form-group">
+          <label>Username</label>
+          <input
+            type="text"
+            id="loginUser"
+            placeholder="admin"
+            autocomplete="off"
+          />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            id="loginPass"
+            placeholder="••••••••"
+            autocomplete="off"
+          />
+        </div>
+        <button class="btn btn-primary w-full" onclick="doLogin()">
+          Sign In
+        </button>
+        <p class="login-hint">
+          Demo frontend login: admin / admin123<br /><span style="opacity: 0.8"
+            >Backend can later connect this form to the same login endpoint used
+            by the main platform.</span
+          >
+        </p>
       </div>
-    </header>
+    </div>
 
-    <!-- Pages -->
-    <div class="page-wrap">
-
-      <!-- DASHBOARD -->
-      <section id="page-dashboard" class="page active">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-icon" style="background:rgba(99,102,241,.15);color:#6366f1">👥</div>
-            <div class="stat-body">
-              <div class="stat-val" id="s-users">1,284</div>
-              <div class="stat-label">Users Today</div>
-              <div class="stat-change up">+12% vs yesterday</div>
+    <!-- ========== MAIN APP ========== -->
+    <div id="app" class="app hidden">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="#" class="logo">Swipies<span class="highlight">AI</span></a>
+          <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a
+            href="#"
+            class="nav-item active"
+            data-page="dashboard"
+            onclick="navigate(this, event)"
+          >
+            <span class="nav-icon">📊</span><span>Dashboard</span>
+          </a>
+          <a
+            href="#"
+            class="nav-item"
+            data-page="videos"
+            onclick="navigate(this, event)"
+          >
+            <span class="nav-icon">🎬</span><span>Video Manager</span>
+          </a>
+          <a
+            href="#"
+            class="nav-item"
+            data-page="tutorials"
+            onclick="navigate(this, event)"
+          >
+            <span class="nav-icon">📚</span><span>Tutorials</span>
+          </a>
+          <a
+            href="#"
+            class="nav-item"
+            data-page="analytics"
+            onclick="navigate(this, event)"
+          >
+            <span class="nav-icon">📈</span><span>Analytics</span>
+          </a>
+          <a
+            href="#"
+            class="nav-item"
+            data-page="clicks"
+            onclick="navigate(this, event)"
+          >
+            <span class="nav-icon">🖱️</span><span>Click Tracking</span>
+          </a>
+          <a
+            href="#"
+            class="nav-item"
+            data-page="timings"
+            onclick="navigate(this, event)"
+          >
+            <span class="nav-icon">⏱️</span><span>Time on Page</span>
+          </a>
+          <a
+            href="#"
+            class="nav-item"
+            data-page="logs"
+            onclick="navigate(this, event)"
+          >
+            <span class="nav-icon">📋</span><span>Action Logs</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="admin-badge">
+            <span class="admin-avatar">A</span>
+            <div>
+              <div class="admin-name">Administrator</div>
+              <div class="admin-role">Super Admin</div>
             </div>
           </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:rgba(236,72,153,.15);color:#ec4899">🌐</div>
-            <div class="stat-body">
-              <div class="stat-val" id="s-visits">3,721</div>
-              <div class="stat-label">Visits Today</div>
-              <div class="stat-change up">+8% vs yesterday</div>
+          <button class="btn-logout" onclick="doLogout()">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+          <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+          <div class="topbar-title" id="pageTitle">Dashboard</div>
+          <div class="topbar-actions">
+            <div class="date-range-wrap">
+              <select id="globalRange" onchange="refreshAll()">
+                <option value="today">Today</option>
+                <option value="7" selected>Last 7 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="all">All time</option>
+              </select>
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="exportCSV()">
+              ⬇ Export CSV
+            </button>
+          </div>
+        </header>
+
+        <!-- Pages -->
+        <div class="page-wrap">
+          <!-- DASHBOARD -->
+          <section id="page-dashboard" class="page active">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(99, 102, 241, 0.15); color: #6366f1"
+                >
+                  👥
+                </div>
+                <div class="stat-body">
+                  <div class="stat-val" id="s-users">1,284</div>
+                  <div class="stat-label">Users Today</div>
+                  <div class="stat-change up">+12% vs yesterday</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(236, 72, 153, 0.15); color: #ec4899"
+                >
+                  🌐
+                </div>
+                <div class="stat-body">
+                  <div class="stat-val" id="s-visits">3,721</div>
+                  <div class="stat-label">Visits Today</div>
+                  <div class="stat-change up">+8% vs yesterday</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6"
+                >
+                  ⏱
+                </div>
+                <div class="stat-body">
+                  <div class="stat-val" id="s-avgtime">1m 42s</div>
+                  <div class="stat-label">Avg Time on Page</div>
+                  <div class="stat-change down">-3% vs yesterday</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(16, 185, 129, 0.15); color: #10b981"
+                >
+                  📉
+                </div>
+                <div class="stat-body">
+                  <div class="stat-val" id="s-bounce">42%</div>
+                  <div class="stat-label">Bounce Rate</div>
+                  <div class="stat-change up">-5% vs yesterday</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-row">
+              <div class="card chart-card">
+                <div class="card-header">
+                  <h3>Visits over time</h3>
+                </div>
+                <canvas id="visitsChart" height="200"></canvas>
+              </div>
+              <div class="card">
+                <div class="card-header"><h3>Top Buttons</h3></div>
+                <div id="topBtnsWidget"></div>
+              </div>
+            </div>
+
+            <div class="dash-row">
+              <div class="card">
+                <div class="card-header"><h3>Recent Events</h3></div>
+                <div id="recentEventsWidget"></div>
+              </div>
+              <div class="card">
+                <div class="card-header"><h3>Last Videos Added</h3></div>
+                <div id="lastVideosWidget"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIDEO MANAGER -->
+          <section id="page-videos" class="page">
+            <div class="page-toolbar">
+              <input
+                type="text"
+                id="videoSearch"
+                placeholder="Search videos…"
+                oninput="renderVideos()"
+              />
+              <button class="btn btn-primary" onclick="openVideoModal()">
+                + Add Video
+              </button>
+            </div>
+            <div class="card">
+              <table class="data-table" id="videoTable">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Thumbnail</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="videoTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- TUTORIALS MANAGER -->
+          <section id="page-tutorials" class="page">
+            <div class="page-toolbar">
+              <input
+                type="text"
+                id="tutSearch"
+                placeholder="Search tutorials…"
+                oninput="renderTutorials()"
+              />
+              <button class="btn btn-primary" onclick="openTutModal()">
+                + Add Tutorial
+              </button>
+            </div>
+            <div class="card">
+              <table class="data-table" id="tutTable">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Title</th>
+                    <th>Video</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tutTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ANALYTICS -->
+          <section id="page-analytics" class="page">
+            <div
+              class="ga-notice card"
+              style="
+                margin-bottom: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 1rem 1.5rem;
+              "
+            >
+              <span style="font-size: 1.8rem">📡</span>
+              <div>
+                <strong>Google Analytics 4</strong> — данные ниже симулированы
+                для демонстрации. Бэкенд должен подключить GA4 Data API и
+                передавать реальные данные на эти endpoint-ы.
+              </div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(99, 102, 241, 0.15); color: #6366f1"
+                >
+                  👥
+                </div>
+                <div class="stat-body">
+                  <div class="stat-val">18,492</div>
+                  <div class="stat-label">Total Users</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(236, 72, 153, 0.15); color: #ec4899"
+                >
+                  🌐
+                </div>
+                <div class="stat-body">
+                  <div class="stat-val">51,034</div>
+                  <div class="stat-label">Total Sessions</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6"
+                >
+                  ⏱
+                </div>
+                <div class="stat-body">
+                  <div class="stat-val">2m 08s</div>
+                  <div class="stat-label">Avg Session Duration</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="background: rgba(245, 158, 11, 0.15); color: #f59e0b"
+                >
+                  📉
+                </div>
+                <div class="stat-body">
+                  <div class="stat-val">38.6%</div>
+                  <div class="stat-label">Bounce Rate</div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-row">
+              <div class="card chart-card">
+                <div class="card-header"><h3>Users by Country</h3></div>
+                <canvas id="countryChart" height="220"></canvas>
+              </div>
+              <div class="card chart-card">
+                <div class="card-header"><h3>Device Breakdown</h3></div>
+                <canvas id="deviceChart" height="220"></canvas>
+              </div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>Daily Active Users (Last 30 days)</h3>
+              </div>
+              <canvas id="dauChart" height="180"></canvas>
+            </div>
+          </section>
+
+          <!-- CLICK TRACKING -->
+          <section id="page-clicks" class="page">
+            <div class="card" style="margin-bottom: 1.5rem">
+              <div class="card-header"><h3>Backend Notes</h3></div>
+              <p style="color: var(--text-muted); margin-top: 0.5rem">
+                Frontend is ready for charts and table rendering. Backend only
+                needs to return aggregated click data by button, page, and date.
+              </p>
+            </div>
+            <div class="dash-row">
+              <div class="card chart-card">
+                <div class="card-header"><h3>Top Buttons</h3></div>
+                <canvas id="topBtnsChart" height="220"></canvas>
+              </div>
+              <div class="card chart-card">
+                <div class="card-header"><h3>Clicks by Page</h3></div>
+                <canvas id="clicksByPageChart" height="220"></canvas>
+              </div>
+            </div>
+            <div class="card chart-card" style="margin-top: 1.5rem">
+              <div class="card-header"><h3>Clicks per Day</h3></div>
+              <canvas id="clicksPerDayChart" height="180"></canvas>
+            </div>
+            <div class="card" style="margin-top: 1.5rem">
+              <div class="card-header">
+                <h3>Raw Events Table</h3>
+                <button
+                  class="btn btn-sm btn-outline"
+                  onclick="exportCSV('clicks')"
+                >
+                  ⬇ CSV
+                </button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Button ID</th>
+                    <th>Click Count</th>
+                    <th>Page</th>
+                    <th>Last Clicked</th>
+                  </tr>
+                </thead>
+                <tbody id="clicksTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- TIME ON PAGE -->
+          <section id="page-timings" class="page">
+            <div class="card" style="margin-bottom: 1.5rem">
+              <div class="card-header"><h3>Backend Notes</h3></div>
+              <p style="color: var(--text-muted); margin-top: 0.5rem">
+                Backend should send average time per page, sessions count, and
+                date-based trend. Frontend chart and table are already prepared.
+              </p>
+            </div>
+            <div class="card chart-card">
+              <div class="card-header"><h3>Average Time by Page</h3></div>
+              <canvas id="timeChart" height="220"></canvas>
+            </div>
+            <div class="card" style="margin-top: 1.5rem">
+              <div class="card-header"><h3>Page Performance</h3></div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Page</th>
+                    <th>Avg Time</th>
+                    <th>Sessions</th>
+                    <th>Trend</th>
+                  </tr>
+                </thead>
+                <tbody id="timingsTbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ACTION LOGS -->
+          <section id="page-logs" class="page">
+            <div class="card">
+              <div class="card-header">
+                <h3>Admin Action Logs</h3>
+                <input
+                  type="text"
+                  id="logSearch"
+                  placeholder="Filter actions..."
+                  oninput="renderLogs()"
+                  class="action_input"
+                />
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Admin</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <!-- /page-wrap -->
+      </div>
+      <!-- /main-content -->
+    </div>
+    <!-- /app -->
+
+    <!-- ========== MODALS ========== -->
+    <!-- Video Modal -->
+    <div
+      id="videoModal"
+      class="modal-overlay hidden"
+      onclick="closeModal('videoModal', event)"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="videoModalTitle">Add Video</h3>
+          <button onclick="closeModal('videoModal')" class="modal-close">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Title *</label>
+              <input type="text" id="v-title" placeholder="Video title" />
+            </div>
+            <div class="form-group">
+              <label>Order Index</label>
+              <input type="number" id="v-order" placeholder="1" min="1" />
             </div>
           </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:rgba(139,92,246,.15);color:#8b5cf6">⏱</div>
-            <div class="stat-body">
-              <div class="stat-val" id="s-avgtime">1m 42s</div>
-              <div class="stat-label">Avg Time on Page</div>
-              <div class="stat-change down">-3% vs yesterday</div>
+          <div class="form-group">
+            <label>YouTube URL *</label>
+            <input
+              type="text"
+              id="v-url"
+              placeholder="https://www.youtube.com/watch?v=..."
+            />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea
+              id="v-desc"
+              rows="3"
+              placeholder="Short description…"
+            ></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Thumbnail URL (optional)</label>
+              <input type="text" id="v-thumb" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="v-status">
+                <option value="active">Active</option>
+                <option value="hidden">Hidden</option>
+              </select>
             </div>
           </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:rgba(16,185,129,.15);color:#10b981">📉</div>
-            <div class="stat-body">
-              <div class="stat-val" id="s-bounce">42%</div>
-              <div class="stat-label">Bounce Rate</div>
-              <div class="stat-change up">-5% vs yesterday</div>
+          <input type="hidden" id="v-id" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal('videoModal')">
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="saveVideo()">
+            Save Video
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div
+      id="tutModal"
+      class="modal-overlay hidden"
+      onclick="closeModal('tutModal', event)"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="tutModalTitle">Add Tutorial</h3>
+          <button onclick="closeModal('tutModal')" class="modal-close">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Title *</label>
+              <input type="text" id="t-title" placeholder="Tutorial title" />
+            </div>
+            <div class="form-group">
+              <label>Order</label>
+              <input type="number" id="t-order" placeholder="1" min="1" />
             </div>
           </div>
-        </div>
-
-        <div class="dash-row">
-          <div class="card chart-card">
-            <div class="card-header">
-              <h3>Visits over time</h3>
+          <div class="form-group">
+            <label>Text / Description</label>
+            <textarea
+              id="t-text"
+              rows="3"
+              placeholder="Description…"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>YouTube URL</label>
+            <input
+              type="text"
+              id="t-url"
+              placeholder="https://www.youtube.com/watch?v=..."
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Image URL (optional)</label>
+              <input type="text" id="t-img" placeholder="https://..." />
             </div>
-            <canvas id="visitsChart" height="200"></canvas>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="t-status">
+                <option value="active">Active</option>
+                <option value="hidden">Hidden</option>
+              </select>
+            </div>
           </div>
-          <div class="card">
-            <div class="card-header"><h3>Top Buttons</h3></div>
-            <div id="topBtnsWidget"></div>
-          </div>
+          <input type="hidden" id="t-id" />
         </div>
-
-        <div class="dash-row">
-          <div class="card">
-            <div class="card-header"><h3>Recent Events</h3></div>
-            <div id="recentEventsWidget"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3>Last Videos Added</h3></div>
-            <div id="lastVideosWidget"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIDEO MANAGER -->
-      <section id="page-videos" class="page">
-        <div class="page-toolbar">
-          <input type="text" id="videoSearch" placeholder="Search videos…" oninput="renderVideos()" />
-          <button class="btn btn-primary" onclick="openVideoModal()">+ Add Video</button>
-        </div>
-        <div class="card">
-          <table class="data-table" id="videoTable">
-            <thead>
-              <tr>
-                <th>Order</th>
-                <th>Thumbnail</th>
-                <th>Title</th>
-                <th>Description</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="videoTbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- TUTORIALS MANAGER -->
-      <section id="page-tutorials" class="page">
-        <div class="page-toolbar">
-          <input type="text" id="tutSearch" placeholder="Search tutorials…" oninput="renderTutorials()" />
-          <button class="btn btn-primary" onclick="openTutModal()">+ Add Tutorial</button>
-        </div>
-        <div class="card">
-          <table class="data-table" id="tutTable">
-            <thead>
-              <tr>
-                <th>Order</th>
-                <th>Title</th>
-                <th>Video</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="tutTbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ANALYTICS -->
-      <section id="page-analytics" class="page">
-        <div class="ga-notice card" style="margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;">
-          <span style="font-size:1.8rem">📡</span>
-          <div>
-            <strong>Google Analytics 4</strong> — данные ниже симулированы для демонстрации.
-            Бэкенд должен подключить GA4 Data API и передавать реальные данные на эти endpoint-ы.
-          </div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-icon" style="background:rgba(99,102,241,.15);color:#6366f1">👥</div><div class="stat-body"><div class="stat-val">18,492</div><div class="stat-label">Total Users</div></div></div>
-          <div class="stat-card"><div class="stat-icon" style="background:rgba(236,72,153,.15);color:#ec4899">🌐</div><div class="stat-body"><div class="stat-val">51,034</div><div class="stat-label">Total Sessions</div></div></div>
-          <div class="stat-card"><div class="stat-icon" style="background:rgba(139,92,246,.15);color:#8b5cf6">⏱</div><div class="stat-body"><div class="stat-val">2m 08s</div><div class="stat-label">Avg Session Duration</div></div></div>
-          <div class="stat-card"><div class="stat-icon" style="background:rgba(245,158,11,.15);color:#f59e0b">📉</div><div class="stat-body"><div class="stat-val">38.6%</div><div class="stat-label">Bounce Rate</div></div></div>
-        </div>
-        <div class="dash-row">
-          <div class="card chart-card">
-            <div class="card-header"><h3>Users by Country</h3></div>
-            <canvas id="countryChart" height="220"></canvas>
-          </div>
-          <div class="card chart-card">
-            <div class="card-header"><h3>Device Breakdown</h3></div>
-            <canvas id="deviceChart" height="220"></canvas>
-          </div>
-        </div>
-        <div class="card chart-card">
-          <div class="card-header"><h3>Daily Active Users (Last 30 days)</h3></div>
-          <canvas id="dauChart" height="180"></canvas>
-        </div>
-      </section>
-
-      <!-- CLICK TRACKING -->
-      <section id="page-clicks" class="page">
-        <div class="card soon_card">
-            This page will available soon
-        </div>
-        <div class="card" style="margin-top:1.5rem">
-          <div class="card-header"><h3>Raw Events Table</h3>
-            <button class="btn btn-sm btn-outline" onclick="exportCSV('clicks')">⬇ CSV</button>
-          </div>
-          <table class="data-table">
-            <thead><tr><th>Button ID</th><th>Click Count</th><th>Page</th><th>Last Clicked</th></tr></thead>
-            <tbody id="clicksTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- TIME ON PAGE -->
-      <section id="page-timings" class="page">
-        <div class="card soon_card">
-            This page will available soon
-        </div>
-        <div class="card" style="margin-top:1.5rem">
-          <div class="card-header"><h3>Page Performance</h3></div>
-          <table class="data-table">
-            <thead><tr><th>Page</th><th>Avg Time</th><th>Sessions</th><th>Trend</th></tr></thead>
-            <tbody id="timingsTbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ACTION LOGS -->
-      <section id="page-logs" class="page">
-        <div class="card">
-          <div class="card-header"><h3>Admin Action Logs</h3>
-            <input type="text" id="logSearch" placeholder="Filter actions..." oninput="renderLogs()" class="action_input" />
-          </div>
-          <table class="data-table">
-            <thead><tr><th>Timestamp</th><th>Admin</th><th>Action</th><th>Details</th></tr></thead>
-            <tbody id="logsTbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-    </div><!-- /page-wrap -->
-  </div><!-- /main-content -->
-</div><!-- /app -->
-
-<!-- ========== MODALS ========== -->
-<!-- Video Modal -->
-<div id="videoModal" class="modal-overlay hidden" onclick="closeModal('videoModal', event)">
-  <div class="modal">
-    <div class="modal-header">
-      <h3 id="videoModalTitle">Add Video</h3>
-      <button onclick="closeModal('videoModal')" class="modal-close">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="form-row">
-        <div class="form-group">
-          <label>Title *</label>
-          <input type="text" id="v-title" placeholder="Video title" />
-        </div>
-        <div class="form-group">
-          <label>Order Index</label>
-          <input type="number" id="v-order" placeholder="1" min="1" />
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal('tutModal')">
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="saveTutorial()">
+            Save Tutorial
+          </button>
         </div>
       </div>
-      <div class="form-group">
-        <label>YouTube URL *</label>
-        <input type="text" id="v-url" placeholder="https://www.youtube.com/watch?v=..." />
-      </div>
-      <div class="form-group">
-        <label>Description</label>
-        <textarea id="v-desc" rows="3" placeholder="Short description…"></textarea>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Thumbnail URL (optional)</label>
-          <input type="text" id="v-thumb" placeholder="https://..." />
-        </div>
-        <div class="form-group">
-          <label>Status</label>
-          <select id="v-status">
-            <option value="active">Active</option>
-            <option value="hidden">Hidden</option>
-          </select>
-        </div>
-      </div>
-      <input type="hidden" id="v-id" />
     </div>
-    <div class="modal-footer">
-      <button class="btn btn-outline" onclick="closeModal('videoModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveVideo()">Save Video</button>
-    </div>
-  </div>
-</div>
 
-<!-- Tutorial Modal -->
-<div id="tutModal" class="modal-overlay hidden" onclick="closeModal('tutModal', event)">
-  <div class="modal">
-    <div class="modal-header">
-      <h3 id="tutModalTitle">Add Tutorial</h3>
-      <button onclick="closeModal('tutModal')" class="modal-close">✕</button>
+    <!-- Confirm Delete Modal -->
+    <div
+      id="confirmModal"
+      class="modal-overlay hidden"
+      onclick="closeModal('confirmModal', event)"
+    >
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <h3>Confirm Delete</h3>
+          <button onclick="closeModal('confirmModal')" class="modal-close">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="confirmMsg">Are you sure you want to delete this item?</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal('confirmModal')">
+            Cancel
+          </button>
+          <button class="btn btn-danger" id="confirmOkBtn">Delete</button>
+        </div>
+      </div>
     </div>
-    <div class="modal-body">
-      <div class="form-row">
-        <div class="form-group">
-          <label>Title *</label>
-          <input type="text" id="t-title" placeholder="Tutorial title" />
-        </div>
-        <div class="form-group">
-          <label>Order</label>
-          <input type="number" id="t-order" placeholder="1" min="1" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Text / Description</label>
-        <textarea id="t-text" rows="3" placeholder="Description…"></textarea>
-      </div>
-      <div class="form-group">
-        <label>YouTube URL</label>
-        <input type="text" id="t-url" placeholder="https://www.youtube.com/watch?v=..." />
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Image URL (optional)</label>
-          <input type="text" id="t-img" placeholder="https://..." />
-        </div>
-        <div class="form-group">
-          <label>Status</label>
-          <select id="t-status">
-            <option value="active">Active</option>
-            <option value="hidden">Hidden</option>
-          </select>
-        </div>
-      </div>
-      <input type="hidden" id="t-id" />
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-outline" onclick="closeModal('tutModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveTutorial()">Save Tutorial</button>
-    </div>
-  </div>
-</div>
 
-<!-- Confirm Delete Modal -->
-<div id="confirmModal" class="modal-overlay hidden" onclick="closeModal('confirmModal', event)">
-  <div class="modal modal-sm">
-    <div class="modal-header">
-      <h3>Confirm Delete</h3>
-      <button onclick="closeModal('confirmModal')" class="modal-close">✕</button>
-    </div>
-    <div class="modal-body">
-      <p id="confirmMsg">Are you sure you want to delete this item?</p>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-outline" onclick="closeModal('confirmModal')">Cancel</button>
-      <button class="btn btn-danger" id="confirmOkBtn">Delete</button>
-    </div>
-  </div>
-</div>
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
 
-<!-- Toast -->
-<div id="toast" class="toast hidden"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<script src="./admin.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="./admin.js"></script>
+  </body>
 </html>
